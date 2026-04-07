@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Health Record System</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-top: 20px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 95%;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 10px auto;
+      padding: 10px;
+      width: 320px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px gray;
+      text-align: left;
+    }
+  </style>
+
+</head>
+<body>
+
+<h1>Campus Health Record System</h1>
+
+<form id="healthForm">
+  <input type="text" id="name" placeholder="Name" required>
+  <input type="number" id="age" placeholder="Age" required>
+  <input type="text" id="bloodGroup" placeholder="Blood Group" required>
+  <textarea id="medicalHistory" placeholder="Medical History"></textarea>
+  <button type="submit">Add Record</button>
+</form>
+
+<h2>All Records</h2>
+<ul id="records"></ul>
+
+<script>
+document.getElementById("healthForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    age: document.getElementById("age").value,
+    bloodGroup: document.getElementById("bloodGroup").value,
+    medicalHistory: document.getElementById("medicalHistory").value
+  };
+
+  await fetch("http://localhost:3000/add", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  alert("Record Added Successfully ✅");
+  loadRecords();
+});
+
+async function loadRecords() {
+  const res = await fetch("http://localhost:3000/records");
+  const data = await res.json();
+
+  const list = document.getElementById("records");
+  list.innerHTML = "";
+
+  data.forEach(item => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <b>Name:</b> ${item.name} <br>
+      <b>Age:</b> ${item.age} <br>
+      <b>Blood Group:</b> ${item.bloodGroup} <br>
+      <b>History:</b> ${item.medicalHistory}
+    `;
+    list.appendChild(li);
+  });
+}
+
+loadRecords();
+</script>
+
+</body>
+</html>
