@@ -7,11 +7,8 @@ A clean and responsive login page built using HTML and CSS. This project demonst
 ## 📸 Preview
 
 
-```markdown
 ![Login Page](index.png)
-```
 
----
 
 ## ✨ Features
 
