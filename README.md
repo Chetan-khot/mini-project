@@ -6,12 +6,6 @@ A clean and responsive login page built using HTML and CSS. This project demonst
 
 ## 📸 Preview
 
-> Add a screenshot of the login page.
-
-```text
-screenshots/
-└── login-page.png
-```
 
 ```markdown
 ![Login Page](index.png)
